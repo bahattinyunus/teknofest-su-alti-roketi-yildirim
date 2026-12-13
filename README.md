@@ -10,9 +10,10 @@
   <br>
   <img src="media/brand/logo.png" alt="Logo" width="120">
   
-  # 🌊 TEKNOFEST SU ALTI ROKETİ
+  # 🌊 YILDIRIM — TEKNOFEST SU ALTI ROKETİ
+  ### *ARAT Takımı | 2027 TEKNOFEST Su Altı Roket Yarışması (Temel Görev Kategorisi)*
   ### *Açık Kaynak Geliştirici Rehberi, Rakip Analizi ve Referans Aviyonik Mimarisi*
-  ### *Advanced Autonomous Underwater Rocket Framework for All Teams*
+  ### *Advanced Autonomous Underwater Rocket Framework*
   
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![CI Pipeline](https://github.com/bahattinyunus/teknofest-su-alti-roketi-yildirim/actions/workflows/ci.yml/badge.svg)](https://github.com/bahattinyunus/teknofest-su-alti-roketi-yildirim/actions/workflows/ci.yml)
@@ -65,6 +66,9 @@ Su altı roketi konsepti; geleneksel ROV (Remotely Operated Vehicle) sistemlerin
 >
 > 🌐 **110+ Doğrulanmış Mühendislik Kaynağı, Datasheet, Makale ve Açık Kaynak Repo Kütüphanesi:**  
 > **👉 [TEKNOFEST 2026 Açık Kaynak Kütüphanesi ve Doğrulanmış Linkler](docs/OPEN_SOURCE_RESOURCES_AND_LINKS.md)**
+>
+> 📝 **2027 TEKNOFEST Başvuru Dokümanı (Takım: ARAT — Proje: YILDIRIM):**  
+> **👉 [YILDIRIM 2027 Başvuru Formu ve Teknik Özet](docs/reports/BASVURU_2027_YILDIRIM.md)**
 
 <div align="center">
   <img src="media/brand/auv_rocket_cutaway.jpg" alt="800mm x 150mm Myring Su Altı Roketi Teknik Kesit Mimarisi" width="100%">
@@ -480,8 +484,17 @@ teknofest-su-alti-roketi-yildirim/
 ## 💻 Simülasyon, Analiz ve Testleri Çalıştırma
 
 ```bash
-# Tüm Python birim testlerini koşturma (46 test, 100% Pass)
+# Tüm Python birim testlerini koşturma (84 test, 100% Pass)
 python -m unittest discover tests -v
+
+# YILDIRIM 6-DoF Deterministik Görev Sertifikasyon Süiti (Aşama 1, Aşama 2, Akıntı & Arıza)
+python sim/yildirim_mission_certifier.py
+
+# YILDIRIM 4S Li-Po Güç Bütçesi, Gerilim Düşümü ve Sızdırmaz Tüp Termal Analizi
+python analysis/power/power_and_thermal_budget.py
+
+# YILDIRIM Ön Uçuş Hazırlık Kontrolü ve Blackbox Uçuş Sonrası Analiz CLI
+python src/gcs/preflight_and_analyzer.py --demo
 
 # Monte Carlo 6-DoF gürbüzlük doğrulaması (akıntı + itki sapması + tek kanatçık arızası)
 python sim/monte_carlo_runner.py

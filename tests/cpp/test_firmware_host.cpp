@@ -5,16 +5,19 @@
  * - firmware/include/navigation/pid.hpp
  * - firmware/include/navigation/control_allocation.hpp
  * - firmware/include/navigation/eskf.hpp
+ * - firmware/include/mission/safe_to_arm.hpp (YILDIRIM C++17 SafetyInterlock)
  * - firmware/src/mission/mission_manager.c (2026 V1.6 Safe-to-Arm Interlock)
  */
 
 #include <cassert>
 #include <cmath>
 #include <iostream>
+#include <limits>
 
 #include "navigation/pid.hpp"
 #include "navigation/control_allocation.hpp"
 #include "navigation/eskf.hpp"
+#include "mission/safe_to_arm.hpp"
 #include "mission/mission_manager.h"
 
 static bool approx(float a, float b, float tol = 1e-2f) {
@@ -107,11 +110,189 @@ static void test_mission_manager_safe_to_arm_2026_v16() {
     std::cout << "[PASS] C MissionManager 2026 V1.6 Safe-to-Arm Interlock\n";
 }
 
+static yildirim::InterlockInput make_nominal_launch_input() {
+    yildirim::InterlockInput in{};
+    in.elapsed_since_power_on_ms = 65000U;
+    in.pinger_active_ms = 12000U;
+    in.estop_pressed = false;
+    in.depth_m = 0.05f;
+    in.pitch_deg = 42.0f;
+    in.roll_deg = -4.5f;
+    in.hatch_open = true;
+    in.battery_voltage_v = 14.8f;
+    in.arm_command_valid = true;
+    return in;
+}
+
+static void test_yildirim_safety_interlock() {
+    constexpr yildirim::SafetyInterlock interlock{};
+
+    // Compile-time constexpr & noexcept guarantees
+    constexpr yildirim::InterlockInput default_in{};
+    constexpr auto default_status = interlock.evaluate(default_in);
+    static_assert(!default_status.safe_to_arm, "Default input must be fail-safe blocked");
+    static_assert(!default_status.motor_allowed, "Default input must block motor start");
+    static_assert(noexcept(interlock.evaluate(default_in)), "evaluate() must be noexcept");
+    static_assert(noexcept(interlock.isSafeToArm(default_in)), "isSafeToArm() must be noexcept");
+
+    // 1. All-green nominal surface launch
+    {
+        auto in = make_nominal_launch_input();
+        auto st = interlock.evaluate(in);
+        assert(st.safe_to_arm);
+        assert(st.motor_allowed);
+        assert(st.isClear());
+        assert(st.fault_mask == 0U);
+        assert(interlock.isSafeToArm(in));
+        assert(interlock.isMotorStartAllowed(in));
+    }
+
+    // 2. Exact boundary thresholds must pass
+    {
+        yildirim::InterlockInput in{};
+        in.elapsed_since_power_on_ms = 60000U;
+        in.pinger_active_ms = 10000U;
+        in.estop_pressed = false;
+        in.depth_m = 0.15f;
+        in.pitch_deg = 30.0f;
+        in.roll_deg = -20.0f;
+        in.hatch_open = true;
+        in.battery_voltage_v = 13.2f;
+        in.arm_command_valid = true;
+        auto st = interlock.evaluate(in);
+        assert(st.safe_to_arm);
+        assert(st.motor_allowed);
+        assert(st.isClear());
+    }
+
+    // 3. < 60s post-energization lockout
+    {
+        auto in = make_nominal_launch_input();
+        in.elapsed_since_power_on_ms = 59999U;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(!st.motor_allowed);
+        assert(st.hasFault(yildirim::InterlockFault::POWER_ON_LOCKOUT));
+        assert(st.fault_mask == static_cast<uint16_t>(yildirim::InterlockFault::POWER_ON_LOCKOUT));
+    }
+
+    // 4. < 10s acoustic pinger warning
+    {
+        auto in = make_nominal_launch_input();
+        in.pinger_active_ms = 9999U;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(!st.motor_allowed);
+        assert(st.hasFault(yildirim::InterlockFault::PINGER_WARNING_SHORT));
+        assert(st.fault_mask == static_cast<uint16_t>(yildirim::InterlockFault::PINGER_WARNING_SHORT));
+    }
+
+    // 5. Emergency stop hard override
+    {
+        auto in = make_nominal_launch_input();
+        in.estop_pressed = true;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(!st.motor_allowed);
+        assert(st.hasFault(yildirim::InterlockFault::ESTOP_ACTIVE));
+    }
+
+    // 6. Too deep (> 0.15 m) -> rocket arming blocked, underwater motor still allowed
+    {
+        auto in = make_nominal_launch_input();
+        in.depth_m = 0.16f;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(st.motor_allowed);
+        assert(st.hasFault(yildirim::InterlockFault::DEPTH_EXCEEDED));
+    }
+
+    // 7. Insufficient pitch (< 30.0 deg)
+    {
+        auto in = make_nominal_launch_input();
+        in.pitch_deg = 29.9f;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(st.hasFault(yildirim::InterlockFault::PITCH_INSUFFICIENT));
+    }
+
+    // 8. Excessive roll (|roll| > 20.0 deg, both positive and negative)
+    {
+        auto in = make_nominal_launch_input();
+        in.roll_deg = 20.5f;
+        auto st_pos = interlock.evaluate(in);
+        assert(!st_pos.safe_to_arm);
+        assert(st_pos.hasFault(yildirim::InterlockFault::ROLL_EXCEEDED));
+
+        in.roll_deg = -20.5f;
+        auto st_neg = interlock.evaluate(in);
+        assert(!st_neg.safe_to_arm);
+        assert(st_neg.hasFault(yildirim::InterlockFault::ROLL_EXCEEDED));
+    }
+
+    // 9. Closed mechanical hatch
+    {
+        auto in = make_nominal_launch_input();
+        in.hatch_open = false;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(st.hasFault(yildirim::InterlockFault::HATCH_CLOSED));
+    }
+
+    // 10. Low battery voltage (< 13.2 V)
+    {
+        auto in = make_nominal_launch_input();
+        in.battery_voltage_v = 13.19f;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(st.hasFault(yildirim::InterlockFault::LOW_BATTERY));
+    }
+
+    // 11. Missing valid arm command
+    {
+        auto in = make_nominal_launch_input();
+        in.arm_command_valid = false;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(st.hasFault(yildirim::InterlockFault::ARM_COMMAND_INVALID));
+    }
+
+    // 12. NaN sensor telemetry must fail safe
+    {
+        auto in = make_nominal_launch_input();
+        in.depth_m = std::numeric_limits<float>::quiet_NaN();
+        in.battery_voltage_v = std::numeric_limits<float>::quiet_NaN();
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(st.hasFault(yildirim::InterlockFault::DEPTH_EXCEEDED));
+        assert(st.hasFault(yildirim::InterlockFault::LOW_BATTERY));
+    }
+
+    // 13. Multiple simultaneous faults accumulate cleanly in bitmask
+    {
+        auto in = make_nominal_launch_input();
+        in.elapsed_since_power_on_ms = 15000U;
+        in.hatch_open = false;
+        in.battery_voltage_v = 12.0f;
+        auto st = interlock.evaluate(in);
+        assert(!st.safe_to_arm);
+        assert(!st.motor_allowed);
+        const uint16_t expected =
+            yildirim::InterlockFault::POWER_ON_LOCKOUT |
+            yildirim::InterlockFault::HATCH_CLOSED |
+            yildirim::InterlockFault::LOW_BATTERY;
+        assert(st.fault_mask == expected);
+    }
+
+    std::cout << "[PASS] C++ yildirim::SafetyInterlock (TEKNOFEST Safe-to-Arm)\n";
+}
+
 int main() {
     test_pid_controller();
     test_control_allocator_and_fault_tolerance();
     test_eskf_zero_allocation();
     test_mission_manager_safe_to_arm_2026_v16();
+    test_yildirim_safety_interlock();
     std::cout << "ALL NATIVE C/C++ FIRMWARE HOST TESTS PASSED!\n";
     return 0;
 }

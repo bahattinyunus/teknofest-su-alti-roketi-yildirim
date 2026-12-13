@@ -1,7 +1,9 @@
 # TEKNOFEST & ROKETSAN SU ALTI ROKETİ YARIŞMASI
 ## KRİTİK TASARIM RAPORU (KTR) ŞABLONU
 
-**Takım Adı:** [Takım Adınız]  
+**Takım Adı:** ARAT  
+**Proje Adı:** YILDIRIM  
+**Yarışma / Kategori:** 2027 TEKNOFEST Su Altı Roket Yarışması — Temel Görev Kategorisi  
 **Takım ID:** [Takım ID Numaranız]  
 **Tarih:** [GG.AA.YYYY]  
 

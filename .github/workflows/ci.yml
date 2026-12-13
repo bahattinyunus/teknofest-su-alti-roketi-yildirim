@@ -32,6 +32,10 @@ jobs:
         run: |
           python -m unittest discover tests -v
 
+      - name: Smoke-Test YILDIRIM Pre-Flight & Debrief CLI
+        run: |
+          python src/gcs/preflight_and_analyzer.py --demo
+
   test-firmware-host:
     name: Compile & Run Native C/C++ Firmware Host Tests
     runs-on: ubuntu-latest

@@ -1,7 +1,9 @@
 # TEKNOFEST & ROKETSAN SU ALTI ROKETİ YARIŞMASI
 ## ÖN TASARIM RAPORU (OTR) ŞABLONU
 
-**Takım Adı:** [Takım Adınız]  
+**Takım Adı:** ARAT  
+**Proje Adı:** YILDIRIM  
+**Yarışma / Kategori:** 2027 TEKNOFEST Su Altı Roket Yarışması — Temel Görev Kategorisi  
 **Takım ID:** [Takım ID Numaranız]  
 **Kurum / Üniversite:** [Üniversite veya Lise Adı]  
 **Tarih:** [GG.AA.YYYY]  

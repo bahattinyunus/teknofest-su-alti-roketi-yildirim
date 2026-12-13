@@ -21,7 +21,16 @@ import sys
 from collections import deque
 from typing import Dict, Any, Deque
 
+try:
+    from src.gcs.preflight_and_analyzer import PreflightChecker
+except ImportError:
+    try:
+        from gcs.preflight_and_analyzer import PreflightChecker
+    except ImportError:
+        from preflight_and_analyzer import PreflightChecker
+
 PORT = 8080
+_preflight_checker = PreflightChecker()
 
 # Shared state between telemetry feed and HTTP server
 s_currentTelemetry: Dict[str, Any] = {
@@ -49,6 +58,12 @@ s_currentTelemetry: Dict[str, Any] = {
     },
     "battery_v": 15.2,
     "cpu_load_pct": 18,
+    "estop_active": False,
+    "preflight": {
+        "overall_status": "FAIL",
+        "ready_for_launch": False,
+        "summary": {"pass": 5, "warn": 0, "fail": 1, "total": 6},
+    },
 }
 
 s_trajectoryHistory: Deque[Dict[str, float]] = deque(maxlen=300)
@@ -57,7 +72,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>TEKNOFEST SARA GCS — Autonomous Underwater Rocket Telemetry</title>
+  <title>ARAT — YILDIRIM GCS | TEKNOFEST Su Altı Roketi Telemetri</title>
   <style>
     :root {
       --bg: #0b0f19;
@@ -170,7 +185,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <body>
   <header>
     <div>
-      <h1>🚀 TEKNOFEST SU ALTI ROKETİ GCS (2026 V1.6)</h1>
+      <h1>🚀 ARAT — YILDIRIM SU ALTI ROKETİ GCS (TEKNOFEST 2027)</h1>
       <p style="font-size: 0.8rem; color: var(--muted);">Real-Time 6-DoF Avionics, Trajectory & Safe-to-Arm Flight Monitor</p>
     </div>
     <div style="display: flex; gap: 8px; align-items: center;">
@@ -231,6 +246,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="metric-row"><span>Mission State:</span><span id="missionVal" class="metric-val">IDLE</span></div>
       <div class="metric-row"><span>Battery (4S Li-Po):</span><span id="battVal" class="metric-val">15.2 V</span></div>
       <div class="metric-row"><span>FreeRTOS Core Load:</span><span id="cpuVal" class="metric-val">18 %</span></div>
+      <div class="metric-row">
+        <span>YILDIRIM Pre-Flight Readiness:</span>
+        <span id="preflightBadge" class="badge">CHECKING</span>
+      </div>
       <div class="check-list">
         <span id="chkLockout" class="chk">60s Lockout</span>
         <span id="chkDepth" class="chk">Depth &lt; 0.05m</span>
@@ -361,6 +380,28 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         document.getElementById("fin3Val").innerText = data.fin3_deg.toFixed(1) + "°";
         document.getElementById("fin4Val").innerText = data.fin4_deg.toFixed(1) + "°";
 
+        const pf = data.preflight || {};
+        const pfEl = document.getElementById("preflightBadge");
+        if (pfEl) {
+          const pfStatus = (pf.overall_status || "UNKNOWN").toUpperCase();
+          if (pfStatus === "PASS") {
+            pfEl.style.background = "rgba(16, 185, 129, 0.2)";
+            pfEl.style.color = "var(--success)";
+            pfEl.style.border = "1px solid var(--success)";
+            pfEl.innerText = "GO (PASS)";
+          } else if (pfStatus === "WARN") {
+            pfEl.style.background = "rgba(245, 158, 11, 0.2)";
+            pfEl.style.color = "var(--warning)";
+            pfEl.style.border = "1px solid var(--warning)";
+            pfEl.innerText = "CAUTION (WARN)";
+          } else {
+            pfEl.style.background = "rgba(239, 68, 68, 0.2)";
+            pfEl.style.color = "var(--danger)";
+            pfEl.style.border = "1px solid var(--danger)";
+            pfEl.innerText = "NO-GO (FAIL)";
+          }
+        }
+
         const il = data.interlock || {};
         setCheck("chkLockout", !!il.lockout_60s_ok);
         setCheck("chkDepth", !!il.depth_ok);
@@ -434,6 +475,12 @@ def _update_interlock_fields():
         "lockout_60s_ok": True,
     }
     s_currentTelemetry["safe_to_arm"] = depth_ok and pitch_ok and roll_ok and hatch_ok
+    pf = _preflight_checker.evaluate(s_currentTelemetry)
+    s_currentTelemetry["preflight"] = {
+        "overall_status": pf["overall_status"],
+        "ready_for_launch": pf["ready_for_launch"],
+        "summary": pf["summary"],
+    }
 
 
 def run_telemetry_simulation(use_6dof: bool = False):

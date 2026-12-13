@@ -70,3 +70,14 @@ python analysis/scoring/competition_score_calculator.py
 ```bash
 python analysis/hydrostatics/buoyancy_and_trim.py
 ```
+
+---
+
+### 7. `power/power_and_thermal_budget.py`
+* **TEKNOFEST Faz Bazlı Güç ve Enerji Bütçesi:** 60 sn hareketsiz hazırlık beklemesi (STM32F407VG, ESP32-S3, BNO055, MS5837, Maestro, boşta ESC), 10 sn akustik uyarı/buzzer, Aşama 1 (3 dk otonom seyir + $180^\circ$ dönüş, aktif X-Rudder servoları + ana BLDC motor) ve Aşama 2 (1 dk seyir + yunuslama + mekanik kapak servosu + ateşleyici MOSFET darbesi).
+* **4S Li-Po Batarya, C-Oranı ve Gerilim Çökmesi (Voltage Sag):** Toplam enerji/kapasite tüketimi, yedek enerji marjı (%), tepe C-oranı kontrolü ve iç direnç (ESR) kaynaklı yük altı gerilim çökmesinin emniyetli kesim gerilimi üzerinde kaldığının doğrulanması.
+* **Sızdırmaz Tüp İçi Termal Yükselme:** 6061-T6 Alüminyum ve Döküm Akrilik (PMMA) basınç gövdeleri için çevre suya taşınımlı/iletimli ısı transferi ile geçici (*transient*) ve kararlı durum (*steady-state*) iç sıcaklık yükselmesi analizi.
+
+```bash
+python analysis/power/power_and_thermal_budget.py
+```
