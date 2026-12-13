@@ -10,8 +10,8 @@
   <br>
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
-  [![CI Pipeline](https://github.com/bahattinyunus/teknofest_su_alti_roket/actions/workflows/ci.yml/badge.svg)](https://github.com/bahattinyunus/teknofest_su_alti_roket/actions/workflows/ci.yml)
-  [![Unit Tests](https://img.shields.io/badge/Unit%20Tests-84%2F84%20PASS-10B981?style=for-the-badge)](#-hızlı-başlangıç-simülasyon-ve-doğrulama-komutları)
+  [![CI Pipeline](https://github.com/bahattinyunus/teknofest-su-alti-roketi-yildirim/actions/workflows/ci.yml/badge.svg)](https://github.com/bahattinyunus/teknofest-su-alti-roketi-yildirim/actions/workflows/ci.yml)
+  [![Unit Tests](https://img.shields.io/badge/Unit%20Tests-93%2F93%20PASS-10B981?style=for-the-badge)](#-hızlı-başlangıç-simülasyon-ve-doğrulama-komutları)
   [![6-DoF Certification](https://img.shields.io/badge/6--DoF%20Certifier-4%2F4%20CERTIFIED-06B6D4?style=for-the-badge)](#-6-dof-kapalı-çevrim-simülasyon-ve-görev-sertifikasyonu)
 
   [![MCU](https://img.shields.io/badge/MCU-STM32F407VG%20%28168%20MHz%20M4F%29-0B3D91?style=flat-square&logo=stmicroelectronics)](electronics/pinout.md)
@@ -79,10 +79,11 @@ Su altı roketi mühendisliği; geleneksel havuz ROV'larından, 6–8 iticili a�
 | **Kablosuz Bakım & Kayıt** | **ESP32-S3** Wi-Fi FOTA (128B CRC-16) + 8MB PSRAM Yüksek Frekanslı Kara Kutu | [fota_protocol.py](src/gcs/fota_protocol.py) |
 | **Enerji & Gerilim Marjı** | 4S 5000 mAh Li-Po — **$13.73\text{ Wh}$** tüketim, **%81.5 rezerv**, **$14.32\text{ V}$** min. pik gerilim | [power_and_thermal_budget.py](analysis/power/power_and_thermal_budget.py) |
 | **Sızdırmaz Tüp Termal Marjı** | $25^\circ\text{C}$ suda pik iç sıcaklık **$30.72^\circ\text{C}$** (Al-6061) / **$30.87^\circ\text{C}$** (Akrilik) | [power_and_thermal_budget.py](analysis/power/power_and_thermal_budget.py) |
-| **Doğrulama & Kalite** | **4/4 CERTIFIED** (6-DoF Görev Sertifikasyonu) + **84/84 Birim Testi PASS** + C++ Host Test | [yildirim_mission_certifier.py](sim/yildirim_mission_certifier.py) |
+| **Doğrulama & Kalite** | **4/4 CERTIFIED** (6-DoF Görev Sertifikasyonu) + **93/93 Birim Testi PASS** + C++ Host Test | [yildirim_mission_certifier.py](sim/yildirim_mission_certifier.py) |
 
 ### 📚 Çekirdek Mühendislik Dokümantasyonu
 - 📝 **2027 Başvuru Dosyası (ARAT — YILDIRIM):** [docs/reports/BASVURU_2027_YILDIRIM.md](docs/reports/BASVURU_2027_YILDIRIM.md)
+- 📊 **Otomatik OTR/KTR Mühendislik Doğrulama Raporu:** [docs/reports/YILDIRIM_ENGINEERING_VERIFICATION_REPORT.md](docs/reports/YILDIRIM_ENGINEERING_VERIFICATION_REPORT.md)
 - 🧠 **Şampiyon Roketin Mühendislik Anatomisi (Vaka Analizi):** [docs/ENGINEERING_ANATOMY.md](docs/ENGINEERING_ANATOMY.md)
 - 🔍 **Rakip Takımlar & Yarışma Stratejisi:** [docs/COMPETITOR_ANALYSIS_2026.md](docs/COMPETITOR_ANALYSIS_2026.md)
 - 🌐 **110+ Doğrulanmış Mühendislik Kaynağı ve Datasheet Kütüphanesi:** [docs/OPEN_SOURCE_RESOURCES_AND_LINKS.md](docs/OPEN_SOURCE_RESOURCES_AND_LINKS.md)
@@ -457,7 +458,7 @@ YILDIRIM; sıfır harici bağımlılıkla çalışan gerçek zamanlı Web GCS pa
 
 ```text
 teknofest_su_alti_roket/  (ARAT — YILDIRIM 2027)
-├── .github/workflows/ci.yml              # Python (84 test + CLI smoke) & C/C++ Host Test CI hattı
+├── .github/workflows/ci.yml              # Python (93 test + CLI smoke) & C/C++ Host Test CI hattı
 ├── docs/
 │   ├── ENGINEERING_ANATOMY.md            # Aviyonik, FreeRTOS, DMA ve I2C Kurtarma Mühendislik Anatomisi
 │   ├── COMPETITOR_ANALYSIS_2026.md       # Ulusal & Uluslararası Rakip Takım Analizi
@@ -465,16 +466,18 @@ teknofest_su_alti_roket/  (ARAT — YILDIRIM 2027)
 │   ├── specs/                            # Resmi Yarışma Şartnameleri
 │   └── reports/
 │       ├── BASVURU_2027_YILDIRIM.md      # 2027 TEKNOFEST Başvuru Formu Metinleri & Teknik Özet
+│       ├── YILDIRIM_ENGINEERING_VERIFICATION_REPORT.md # Otomatik OTR/KTR Mühendislik Doğrulama Raporu
 │       ├── OTR/OTR_SABLONU.md            # ARAT — YILDIRIM Ön Tasarım Raporu Şablonu
 │       ├── KTR/KTR_SABLONU.md            # ARAT — YILDIRIM Kritik Tasarım Raporu Şablonu
 │       └── Final/TEST_VE_FINAL_RAPOR_SABLONU.md
 ├── firmware/                             # STM32F407VG + FreeRTOS + ESP32-S3 Üretim Kodu
 │   ├── include/mission/safe_to_arm.hpp   # C++17 Zero-Alloc yildirim::SafetyInterlock Motoru
-│   ├── include/navigation/               # Zero-Alloc C++ Template ESKF, PID, X-Rudder Tahsis
+│   ├── include/navigation/               # ESKF, PID, X-Rudder Tahsis & gain_scheduler.hpp
 │   ├── include/drivers/                  # OS-Agnostic BNO055 & MS5837 + 9-Clock I2C Recovery
 │   ├── src/                              # Gatekeeper Task, Software Watchdog, Mission Manager, Bootloader
 │   └── esp32_s3_firmware/                # ESP32-S3 Wi-Fi FOTA Web Sunucusu & PSRAM Blackbox
 ├── src/
+│   ├── embedded/main.py                  # YILDIRIM 2027 Non-Blocking Görev FSM'i (60sn Kilit & Pinger)
 │   ├── navigation/
 │   │   ├── yildirim_gnc.py               # Hıza Uyarlamalı PID (1/v_x²), SensorHealthMonitor & GuidanceStack
 │   │   ├── los_guidance.py               # Integral LOS Güdüm, Arıza Toleranslı X-Rudder & Interlock
@@ -483,6 +486,7 @@ teknofest_su_alti_roket/  (ARAT — YILDIRIM 2027)
 │   └── gcs/
 │       ├── dashboard.py                  # Canlı Web GCS (--6dof) & YILDIRIM Pre-Flight Readiness Paneli
 │       ├── preflight_and_analyzer.py     # 6 Maddelik PreflightChecker & Blackbox FlightDebriefAnalyzer CLI
+│       ├── blackbox_sim_exporter.py      # 6-DoF → İkili Kara Kutu (<IffffBB) → Debrief Uçtan Uca Hattı
 │       ├── fota_protocol.py              # 128-Byte CRC-16-CCITT FOTA Çerçeveleme & Kurtarma Protokolü
 │       └── blackbox_parser.py & telemetry.py
 ├── sim/
@@ -501,9 +505,9 @@ teknofest_su_alti_roket/  (ARAT — YILDIRIM 2027)
 │   └── scoring/competition_score_calculator.py        # TEKNOFEST Resmi Puanlama & Ebat Bonusu Hesaplayıcı
 ├── electronics/                          # BOM, Pinout, Güç İzolasyonu ve 4 Katmanlı Marin PCB Kılavuzu
 ├── design/                               # Myring Gövde Geometrisi, O-Ring ve Kuru Roket Haznesi Tasarımı
-├── scripts/                              # build_firmware.py, flash_fota.py, generate_engineering_diagrams.py
+├── scripts/                              # build_firmware.py, flash_fota.py, generate_design_report.py
 ├── media/                                # Nano Banana 16:9 Render'ları, CAD Görselleri & Mühendislik SVG'leri
-└── tests/                                # 84 Python Birim Testi + C++17 Firmware Host Testleri (100% Pass)
+└── tests/                                # 93 Python Birim Testi + C++17 Firmware Host Testleri (100% Pass)
 ```
 
 ---
@@ -513,7 +517,7 @@ teknofest_su_alti_roket/  (ARAT — YILDIRIM 2027)
 Tüm Python simülasyon, analiz ve GCS araçları **sıfır harici bağımlılıkla** (yalnızca Python standart kütüphanesi) çalışır:
 
 ```bash
-# 1. Tüm Python birim testlerini çalıştırma (84/84 PASS)
+# 1. Tüm Python birim testlerini çalıştırma (93/93 PASS)
 python -m unittest discover tests -v
 
 # 2. YILDIRIM 6-DoF Deterministik Görev Sertifikasyonu (4/4 CERTIFIED)
@@ -522,10 +526,15 @@ python sim/yildirim_mission_certifier.py
 # 3. 4S Li-Po Güç Bütçesi, ESR Gerilim Düşümü ve Sızdırmaz Tüp Termal Analizi
 python analysis/power/power_and_thermal_budget.py
 
-# 4. Ön Uçuş Hazırlık Kontrolü ve Kara Kutu Uçuş Sonrası Analiz CLI (Demo)
+# 4. Ön Uçuş Hazırlık Kontrolü, 6-DoF Kara Kutu Hattı ve Gömülü FSM CLI
 python src/gcs/preflight_and_analyzer.py --demo
+python src/gcs/blackbox_sim_exporter.py --stage 2
+python src/embedded/main.py --stage 2 --fast
 
-# 5. Canlı Web GCS Telemetri Paneli (http://localhost:8080) — gerçek 6-DoF fizik için --6dof
+# 5. Otomatik OTR/KTR Mühendislik Doğrulama Raporu Üretimi
+python scripts/generate_design_report.py --write-default
+
+# 6. Canlı Web GCS Telemetri Paneli (http://localhost:8080) — gerçek 6-DoF fizik için --6dof
 python src/gcs/dashboard.py --6dof
 
 # 6. Diğer Mühendislik Analiz ve Simülasyon Modülleri

@@ -35,3 +35,16 @@ python scripts/flash_fota.py firmware/build/teknofest_su_alti_roket.bin --ip 192
 # Görev sonrası araç sathına çıktığında kara kutu logunu indirme
 python scripts/flash_fota.py --download-blackbox
 ```
+
+---
+
+### 3. `generate_design_report.py` — Otomatik OTR/KTR Mühendislik Doğrulama Raporu Üreticisi
+Depodaki tüm hidrostatik, yapısal, itki, güç/termal, balistik, puanlama ve 6-DoF görev sertifikasyonu hesaplayıcılarını programatik olarak çalıştırıp güncel doğrulama raporunu (`docs/reports/YILDIRIM_ENGINEERING_VERIFICATION_REPORT.md`) üretir.
+
+```bash
+# Doğrulama raporunu ekrana yazdırma
+python scripts/generate_design_report.py
+
+# Varsayılan OTR/KTR doğrulama raporunu dosyaya kaydetme
+python scripts/generate_design_report.py --write-default
+```

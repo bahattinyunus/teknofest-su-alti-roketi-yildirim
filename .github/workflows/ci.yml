@@ -32,9 +32,14 @@ jobs:
         run: |
           python -m unittest discover tests -v
 
-      - name: Smoke-Test YILDIRIM Pre-Flight & Debrief CLI
+      - name: Smoke-Test YILDIRIM Engineering CLIs
         run: |
           python src/gcs/preflight_and_analyzer.py --demo
+          python sim/yildirim_mission_certifier.py
+          python analysis/power/power_and_thermal_budget.py
+          python src/gcs/blackbox_sim_exporter.py --stage 2
+          python src/embedded/main.py --stage 2 --fast
+          python scripts/generate_design_report.py > /dev/null
 
   test-firmware-host:
     name: Compile & Run Native C/C++ Firmware Host Tests

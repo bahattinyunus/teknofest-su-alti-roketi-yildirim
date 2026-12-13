@@ -17,6 +17,7 @@
 #include "navigation/pid.hpp"
 #include "navigation/control_allocation.hpp"
 #include "navigation/eskf.hpp"
+#include "navigation/gain_scheduler.hpp"
 #include "mission/safe_to_arm.hpp"
 #include "mission/mission_manager.h"
 
@@ -287,12 +288,58 @@ static void test_yildirim_safety_interlock() {
     std::cout << "[PASS] C++ yildirim::SafetyInterlock (TEKNOFEST Safe-to-Arm)\n";
 }
 
+static void test_yildirim_gain_scheduler_and_sensor_health() {
+    // Compile-time constexpr & noexcept guarantees
+    constexpr yildirim::GainScheduleConfig cfg{};
+    constexpr float nominal_scale = yildirim::computeHydrodynamicGainScale(2.2f, cfg);
+    static_assert(nominal_scale > 0.99f && nominal_scale < 1.01f, "Nominal gain scale must be 1.0");
+    static_assert(noexcept(yildirim::computeHydrodynamicGainScale(2.2f, cfg)), "Must be noexcept");
+
+    // Low speed boosts fin authority (clamped at 4.0), high speed attenuates (clamped at 0.4)
+    assert(approx(yildirim::computeHydrodynamicGainScale(0.0f, cfg), 4.0f, 1e-3f));
+    assert(approx(yildirim::computeHydrodynamicGainScale(1.1f, cfg), 4.0f, 1e-3f));
+    assert(approx(yildirim::computeHydrodynamicGainScale(4.4f, cfg), 0.4f, 1e-3f));
+    assert(approx(yildirim::computeHydrodynamicGainScale(2.2f, cfg), 1.0f, 1e-3f));
+
+    // Sensor health monitor: nominal -> outlier rejection -> stuck & I2C lock detection
+    yildirim::SensorHealthConfig scfg{};
+    scfg.max_stuck_samples = 3U;
+    scfg.max_consecutive_faults = 2U;
+    yildirim::SensorHealthMonitor mon(scfg);
+
+    auto s1 = mon.update(1.50f, 2.0f, 0.5f, 179.0f);
+    assert(s1.depth_healthy && s1.imu_healthy);
+    assert(!s1.outlier_rejected);
+    assert(!s1.i2c_bus_lock_suspected);
+
+    // Wrap-around yaw from +179 to -179 deg is only 2 deg delta -> valid
+    auto s2 = mon.update(1.52f, 2.2f, 0.4f, -179.0f);
+    assert(s2.depth_healthy && s2.imu_healthy);
+    assert(!s2.outlier_rejected);
+
+    // Sudden 5m depth spike -> rejected, holds previous valid depth (1.52 m)
+    auto s3 = mon.update(6.50f, 2.3f, 0.4f, -178.5f);
+    assert(s3.outlier_rejected);
+    assert(approx(s3.filtered_depth_m, 1.52f, 1e-3f));
+
+    // NaN / Inf + stuck samples on both sensors -> triggers i2c_bus_lock_suspected
+    for (int i = 0; i < 6; ++i) {
+        s3 = mon.update(std::numeric_limits<float>::quiet_NaN(), 2.3f, 0.4f, -178.5f);
+    }
+    assert(!s3.depth_healthy);
+    assert(!s3.imu_healthy);
+    assert(s3.i2c_bus_lock_suspected);
+
+    std::cout << "[PASS] C++ yildirim::GainScheduler & SensorHealthMonitor\n";
+}
+
 int main() {
     test_pid_controller();
     test_control_allocator_and_fault_tolerance();
     test_eskf_zero_allocation();
     test_mission_manager_safe_to_arm_2026_v16();
     test_yildirim_safety_interlock();
+    test_yildirim_gain_scheduler_and_sensor_health();
     std::cout << "ALL NATIVE C/C++ FIRMWARE HOST TESTS PASSED!\n";
     return 0;
 }
