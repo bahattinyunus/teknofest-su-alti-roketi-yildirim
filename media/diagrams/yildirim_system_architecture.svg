@@ -1,0 +1,300 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620">
+  <defs>
+    <!-- Background & Surface Gradients -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050914"/>
+      <stop offset="55%" stop-color="#0a1326"/>
+      <stop offset="100%" stop-color="#0e1b34"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e1930" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#080f1f" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#14223d"/>
+      <stop offset="100%" stop-color="#0d172b"/>
+    </linearGradient>
+    <linearGradient id="safetyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221520"/>
+      <stop offset="100%" stop-color="#141122"/>
+    </linearGradient>
+    <linearGradient id="headerBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00d2ff"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+
+    <!-- Subtle Tactical Grid Pattern -->
+    <pattern id="techGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#38bdf8" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+
+    <!-- Glow Filters -->
+    <filter id="glowCyan" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowGold" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glowEmerald" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Arrow Markers -->
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#00d2ff"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Base -->
+  <rect width="1200" height="620" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="620" rx="16" fill="url(#techGrid)"/>
+  <rect x="1" y="1" width="1198" height="618" rx="15" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="24" y="0" width="1152" height="3" rx="1.5" fill="url(#headerBar)"/>
+
+  <!-- Header -->
+  <text x="26" y="34" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="0.6">
+    YILDIRIM (ARAT) <tspan fill="#00d2ff">//</tspan> AUTONOMOUS UNDERWATER ROCKET SYSTEM ARCHITECTURE
+  </text>
+  <text x="26" y="56" fill="#94a3b8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" letter-spacing="0.2">
+    2027 TEKNOFEST Su Alt&#305; Roket Yar&#305;&#351;mas&#305;  &#8226;  STM32F407VG FreeRTOS  &#8226;  Zero-Alloc C++17 GNC &amp; SafetyInterlock  &#8226;  ESP32-S3 FOTA
+  </text>
+
+  <!-- Top-Right Certification Pill -->
+  <rect x="938" y="16" width="238" height="40" rx="10" fill="#071e1a" stroke="#10b981" stroke-width="1.4" filter="url(#glowEmerald)"/>
+  <circle cx="956" cy="36" r="4.5" fill="#10b981"/>
+  <text x="970" y="33" fill="#34d399" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700">6-DoF CERTIFIER: 4/4 CERTIFIED</text>
+  <text x="970" y="48" fill="#a7f3d0" font-family="Consolas, Menlo, monospace" font-size="10">84 UNIT TESTS PASS  &#8226;  ZERO HEAP</text>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 1: SENSORS & PERCEPTION (x=24..314, y=76..452)                  -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="76" width="290" height="376" rx="12" fill="url(#panelGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="24" y="76" width="290" height="30" rx="12" fill="#0c223d"/>
+  <rect x="24" y="94" width="290" height="12" fill="#0c223d"/>
+  <line x1="24" y1="106" x2="314" y2="106" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="38" y="96" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">LAYER 1 // SENSORS &amp; PERCEPTION</text>
+
+  <!-- Sensor 1 -->
+  <rect x="38" y="116" width="262" height="44" rx="8" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="38" y="116" width="4" height="44" rx="2" fill="#38bdf8"/>
+  <text x="52" y="135" fill="#f1f5f9" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">BNO055 9-DoF IMU</text>
+  <text x="52" y="151" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">I2C &#8226; Quaternion, Gyro &amp; Linear Accel</text>
+
+  <!-- Sensor 2 -->
+  <rect x="38" y="167" width="262" height="44" rx="8" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="38" y="167" width="4" height="44" rx="2" fill="#38bdf8"/>
+  <text x="52" y="186" fill="#f1f5f9" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">MS5837 Depth / Pressure</text>
+  <text x="52" y="202" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">I2C &#8226; High-Res Hydrostatic Depth (Bar30)</text>
+
+  <!-- Sensor 3 -->
+  <rect x="38" y="218" width="262" height="44" rx="8" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="38" y="218" width="4" height="44" rx="2" fill="#38bdf8"/>
+  <text x="52" y="237" fill="#f1f5f9" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">Hydrophone Array (TDoA)</text>
+  <text x="52" y="253" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">Acoustic Pinger &#8226; Time-Diff Bearing</text>
+
+  <!-- Sensor 4 -->
+  <rect x="38" y="269" width="262" height="44" rx="8" fill="url(#cardGrad)" stroke="#1e3a5f" stroke-width="1"/>
+  <rect x="38" y="269" width="4" height="44" rx="2" fill="#f59e0b"/>
+  <text x="52" y="288" fill="#f1f5f9" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">4S Battery / Current Monitor</text>
+  <text x="52" y="304" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">ADC &#8226; Pack Voltage &amp; Bus Current Guard</text>
+
+  <!-- Sensor 5 -->
+  <rect x="38" y="320" width="262" height="44" rx="8" fill="url(#cardGrad)" stroke="#7f1d1d" stroke-width="1"/>
+  <rect x="38" y="320" width="4" height="44" rx="2" fill="#ef4444"/>
+  <text x="52" y="339" fill="#fca5a5" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">E-Stop &amp; Reed Switch</text>
+  <text x="52" y="355" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">GPIO EXTI &#8226; Hardware Arm / Kill Switch</text>
+
+  <!-- Bus Recovery & Health Monitor -->
+  <line x1="169" y1="364" x2="169" y2="375" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+  <rect x="38" y="378" width="262" height="60" rx="8" fill="#0d1e33" stroke="#00d2ff" stroke-width="1.2"/>
+  <text x="50" y="397" fill="#00d2ff" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700">I2C Bus Lock Recovery (9-Clock)</text>
+  <text x="50" y="413" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700">+ SensorHealthMonitor</text>
+  <text x="50" y="428" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="9.5">Stuck-SDA recovery &#8226; Timeout &amp; NaN guard</text>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 2: FLIGHT COMPUTER — STM32F407VG (x=344..840, y=76..452)        -->
+  <!-- ===================================================================== -->
+  <rect x="344" y="76" width="496" height="376" rx="12" fill="url(#panelGrad)" stroke="#00d2ff" stroke-width="2" filter="url(#glowCyan)"/>
+  <rect x="344" y="76" width="496" height="30" rx="12" fill="#0a2847"/>
+  <rect x="344" y="94" width="496" height="12" fill="#0a2847"/>
+  <line x1="344" y1="106" x2="840" y2="106" stroke="#00d2ff" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="358" y="96" fill="#00d2ff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="0.7">LAYER 2 // FLIGHT COMPUTER — STM32F407VG (168 MHz, FreeRTOS)</text>
+
+  <!-- Block 2A: Zero-Allocation ESKF -->
+  <rect x="358" y="118" width="222" height="110" rx="9" fill="url(#cardGrad)" stroke="#00d2ff" stroke-width="1.2"/>
+  <text x="370" y="137" fill="#38bdf8" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700">Zero-Alloc C++ Template ESKF</text>
+  <line x1="370" y1="144" x2="568" y2="144" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="370" y="161" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; 50 Hz Deterministic Estimation</text>
+  <text x="370" y="177" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; IMU + Depth + TDoA Fusion</text>
+  <text x="370" y="193" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; Static SRAM (Zero Heap)</text>
+  <text x="370" y="209" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="9.5">&#8226; Fixed-Size Matrix Templates</text>
+
+  <!-- Arrow 2A -> 2B -->
+  <line x1="580" y1="173" x2="600" y2="173" stroke="#00d2ff" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+  <!-- Block 2B: ILOS + Gain-Scheduled PID -->
+  <rect x="604" y="118" width="222" height="110" rx="9" fill="url(#cardGrad)" stroke="#00d2ff" stroke-width="1.2"/>
+  <text x="616" y="137" fill="#38bdf8" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700">ILOS + Gain-Scheduled PID</text>
+  <line x1="616" y1="144" x2="814" y2="144" stroke="#1e3a5f" stroke-width="1"/>
+  <text x="616" y="161" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; Integral Line-of-Sight Guide</text>
+  <text x="616" y="177" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; Speed-Adaptive Scheduling</text>
+  <text x="616" y="193" fill="#7dd3fc" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; yildirim_gnc.py / pid.hpp</text>
+  <text x="616" y="209" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="9.5">&#8226; Anti-Windup &amp; Rate Clamping</text>
+
+  <!-- Arrow 2B -> 2C -->
+  <line x1="715" y1="228" x2="715" y2="241" stroke="#00d2ff" stroke-width="2" marker-end="url(#arrowCyan)"/>
+
+  <!-- Block 2C: Fault-Tolerant X-Rudder Control Allocation -->
+  <rect x="358" y="244" width="468" height="58" rx="9" fill="url(#cardGrad)" stroke="#38bdf8" stroke-width="1.3"/>
+  <text x="372" y="264" fill="#f8fafc" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">Fault-Tolerant X-Rudder Control Allocation</text>
+  <text x="372" y="282" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">4-Fin Moore-Penrose Pseudoinverse Mixer &#8226; Roll / Pitch / Yaw Decoupling &#8226; Jammed-Fin Recovery</text>
+  <rect x="738" y="253" width="76" height="20" rx="5" fill="#0c2b47" stroke="#38bdf8" stroke-width="0.9"/>
+  <text x="776" y="267" text-anchor="middle" fill="#7dd3fc" font-family="Consolas, Menlo, monospace" font-size="9.5" font-weight="700">X-CONFIG</text>
+
+  <!-- Arrow 2C -> 2D -->
+  <line x1="592" y1="302" x2="592" y2="315" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowGold)"/>
+
+  <!-- Block 2D: C++17 yildirim::SafetyInterlock -->
+  <rect x="358" y="318" width="468" height="120" rx="10" fill="url(#safetyGrad)" stroke="#f59e0b" stroke-width="1.6" filter="url(#glowGold)"/>
+  <text x="372" y="339" fill="#fbbf24" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">C++17 yildirim::SafetyInterlock</text>
+  <rect x="676" y="324" width="138" height="20" rx="5" fill="#3b1219" stroke="#ef4444" stroke-width="1"/>
+  <text x="745" y="338" text-anchor="middle" fill="#fca5a5" font-family="Consolas, Menlo, monospace" font-size="9.5" font-weight="700">SAFE-TO-ARM GATE</text>
+
+  <!-- 6 Interlock Condition Pills (3x2 grid) -->
+  <!-- Row 1 -->
+  <rect x="370" y="353" width="142" height="33" rx="6" fill="#1a1625" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="441" y="373" text-anchor="middle" fill="#fde68a" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700">60s Lockout</text>
+
+  <rect x="521" y="353" width="142" height="33" rx="6" fill="#1a1625" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="592" y="373" text-anchor="middle" fill="#fde68a" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700">10s Pinger</text>
+
+  <rect x="672" y="353" width="142" height="33" rx="6" fill="#1a1625" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="743" y="373" text-anchor="middle" fill="#fde68a" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700">Depth &lt;= 0.15m</text>
+
+  <!-- Row 2 -->
+  <rect x="370" y="394" width="142" height="33" rx="6" fill="#1a1625" stroke="#ef4444" stroke-opacity="0.75" stroke-width="1"/>
+  <text x="441" y="414" text-anchor="middle" fill="#fca5a5" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700">Pitch &gt;= 30 deg</text>
+
+  <rect x="521" y="394" width="142" height="33" rx="6" fill="#1a1625" stroke="#ef4444" stroke-opacity="0.75" stroke-width="1"/>
+  <text x="592" y="414" text-anchor="middle" fill="#fca5a5" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700">|Roll| &lt;= 20 deg</text>
+
+  <rect x="672" y="394" width="142" height="33" rx="6" fill="#1a1625" stroke="#10b981" stroke-opacity="0.8" stroke-width="1"/>
+  <text x="743" y="414" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, Menlo, monospace" font-size="10.5" font-weight="700">Hatch Open</text>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 3: ACTUATION & PAYLOAD (x=870..1176, y=76..452)                 -->
+  <!-- ===================================================================== -->
+  <rect x="870" y="76" width="306" height="376" rx="12" fill="url(#panelGrad)" stroke="#f59e0b" stroke-width="1.5"/>
+  <rect x="870" y="76" width="306" height="30" rx="12" fill="#2b1f0d"/>
+  <rect x="870" y="94" width="306" height="12" fill="#2b1f0d"/>
+  <line x1="870" y1="106" x2="1176" y2="106" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="884" y="96" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">LAYER 3 // ACTUATION &amp; PAYLOAD</text>
+
+  <!-- Maestro Gateway -->
+  <rect x="884" y="118" width="278" height="54" rx="8" fill="#1f1912" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="898" y="138" fill="#fbbf24" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">Pololu Maestro UART-PWM</text>
+  <text x="898" y="156" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">DMA Gatekeeper &#8226; Atomic PWM Sync</text>
+
+  <!-- Arrow Maestro -> Actuators -->
+  <line x1="1023" y1="172" x2="1023" y2="185" stroke="#f59e0b" stroke-width="1.6" marker-end="url(#arrowGold)"/>
+
+  <!-- Actuator 1 -->
+  <rect x="884" y="188" width="278" height="54" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+  <rect x="884" y="188" width="4" height="54" rx="2" fill="#f59e0b"/>
+  <text x="898" y="209" fill="#f1f5f9" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">4x X-Rudder Servos</text>
+  <text x="898" y="226" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">High-Torque Waterproof &#8226; 45&#176; X-Fins</text>
+
+  <!-- Actuator 2 -->
+  <rect x="884" y="252" width="278" height="54" rx="8" fill="url(#cardGrad)" stroke="#334155" stroke-width="1"/>
+  <rect x="884" y="252" width="4" height="54" rx="2" fill="#f59e0b"/>
+  <text x="898" y="273" fill="#f1f5f9" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">Torque-Balanced Tail BLDC ESC</text>
+  <text x="898" y="290" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">Hydrodynamic Propulsion &#8226; Anti-Roll</text>
+
+  <!-- Actuator 3 -->
+  <rect x="884" y="316" width="278" height="54" rx="8" fill="url(#cardGrad)" stroke="#10b981" stroke-opacity="0.7" stroke-width="1"/>
+  <rect x="884" y="316" width="4" height="54" rx="2" fill="#10b981"/>
+  <text x="898" y="337" fill="#e2e8f0" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700">Non-Energetic Mech. Hatch Servo</text>
+  <text x="898" y="354" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="10">Positive-Lock Payload Bay Release</text>
+
+  <!-- Actuator 4 -->
+  <rect x="884" y="380" width="278" height="58" rx="8" fill="#23121a" stroke="#ef4444" stroke-width="1.4"/>
+  <rect x="884" y="380" width="4" height="58" rx="2" fill="#ef4444"/>
+  <text x="898" y="401" fill="#fca5a5" font-family="Consolas, Menlo, monospace" font-size="11" font-weight="700">Safe-to-Arm Rocket Igniter MOSFET</text>
+  <text x="898" y="418" fill="#fecaca" font-family="Consolas, Menlo, monospace" font-size="9.8">Hardware/SW Interlocked E-Match Stage</text>
+
+  <!-- ===================================================================== -->
+  <!-- INTER-LAYER CONNECTIONS (L1 -> L2, L2 -> L3, L2 <-> L4)               -->
+  <!-- ===================================================================== -->
+  <!-- L1 -> L2 (Telemetry/Sensors -> ESKF) -->
+  <line x1="314" y1="173" x2="341" y2="173" stroke="#00d2ff" stroke-width="2.2" marker-end="url(#arrowCyan)"/>
+  <!-- L1 -> L2 (Health/E-Stop -> SafetyInterlock) -->
+  <line x1="314" y1="395" x2="341" y2="395" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowRed)"/>
+
+  <!-- L2 -> L3 (Control Alloc -> Maestro) -->
+  <path d="M 840 272 L 855 272 L 855 145 L 868 145" fill="none" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+  <!-- L2 -> L3 (SafetyInterlock -> Igniter MOSFET) -->
+  <line x1="840" y1="409" x2="868" y2="409" stroke="#ef4444" stroke-width="2.2" marker-end="url(#arrowRed)"/>
+
+  <!-- L2 <-> L4 (STM32 <-> ESP32-S3 UART/FOTA Bridge) -->
+  <line x1="376" y1="452" x2="376" y2="473" stroke="#10b981" stroke-width="2.2" marker-start="url(#arrowEmerald)" marker-end="url(#arrowEmerald)"/>
+  <rect x="384" y="454" width="98" height="16" rx="4" fill="#061f1a" stroke="#10b981" stroke-opacity="0.6" stroke-width="0.8"/>
+  <text x="433" y="465" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, Menlo, monospace" font-size="9" font-weight="700">UART / FOTA</text>
+
+  <!-- ===================================================================== -->
+  <!-- LAYER 4: TELEMETRY, FOTA & VERIFICATION (x=24..1176, y=476..600)      -->
+  <!-- ===================================================================== -->
+  <rect x="24" y="476" width="1152" height="124" rx="12" fill="url(#panelGrad)" stroke="#10b981" stroke-width="1.5"/>
+  <rect x="24" y="476" width="1152" height="28" rx="12" fill="#08241d"/>
+  <rect x="24" y="492" width="1152" height="12" fill="#08241d"/>
+  <line x1="24" y1="504" x2="1176" y2="504" stroke="#10b981" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="38" y="495" fill="#34d399" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="0.8">LAYER 4 // TELEMETRY, FOTA &amp; VERIFICATION</text>
+
+  <!-- Card 4A: ESP32-S3 -->
+  <rect x="38" y="512" width="356" height="76" rx="8" fill="url(#cardGrad)" stroke="#10b981" stroke-opacity="0.65" stroke-width="1.1"/>
+  <text x="52" y="531" fill="#34d399" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">ESP32-S3 Wi-Fi FOTA &amp; Blackbox</text>
+  <text x="52" y="549" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; 128B Chunked CRC-16 Over-the-Air Flash</text>
+  <text x="52" y="565" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; 8MB PSRAM High-Rate Blackbox Logger</text>
+  <text x="52" y="580" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="9.5">&#8226; Sealed-Hull Telemetry Bridge (Zero Opening)</text>
+
+  <!-- Arrow 4A -> 4B -->
+  <line x1="394" y1="550" x2="419" y2="550" stroke="#10b981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Card 4B: GCS Dashboard & CLI -->
+  <rect x="422" y="512" width="368" height="76" rx="8" fill="url(#cardGrad)" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.1"/>
+  <text x="436" y="531" fill="#38bdf8" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">GCS Live Dashboard &amp; Debrief CLI</text>
+  <text x="436" y="549" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; GCS Live Dashboard (dashboard.py)</text>
+  <text x="436" y="565" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; Pre-Flight/Debrief (preflight_and_analyzer.py)</text>
+  <text x="436" y="580" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="9.5">&#8226; Real-Time ADI, Depth Profile &amp; Interlock Logs</text>
+
+  <!-- Arrow 4B -> 4C -->
+  <line x1="790" y1="550" x2="815" y2="550" stroke="#10b981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Card 4C: 6-DoF Mission Certifier & Unit Tests -->
+  <rect x="818" y="512" width="344" height="76" rx="8" fill="#0b221c" stroke="#10b981" stroke-width="1.3"/>
+  <text x="832" y="531" fill="#6ee7b7" font-family="Consolas, Menlo, monospace" font-size="11.5" font-weight="700">6-DoF Mission Certifier &amp; CI</text>
+  <text x="832" y="549" fill="#ecfdf5" font-family="Consolas, Menlo, monospace" font-size="10" font-weight="700">&#8226; 6-DoF Mission Certifier (4/4 CERTIFIED)</text>
+  <text x="832" y="565" fill="#cbd5e1" font-family="Consolas, Menlo, monospace" font-size="10">&#8226; 84 Automated Unit &amp; Regression Tests</text>
+  <text x="832" y="580" fill="#94a3b8" font-family="Consolas, Menlo, monospace" font-size="9.5">&#8226; Closed-Loop SIL GNC &amp; Interlock Verification</text>
+</svg>
